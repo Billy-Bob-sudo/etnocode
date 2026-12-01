@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Интерактивная платформа для детей 8–14 лет о быте и культуре удмуртов и русских. Проводник — Элик из ДК «Электрон».">
+<title>Быт и культура народов Удмуртии и России</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">Э</div>
+        <div>
+          ЭЛИК
+          <small>Быт и культура · Удмуртия</small>
+        </div>
+      </div>
+      <div class="progress-box">
+        <span class="progress-label" id="progLabel">Путь</span>
+        <div class="progress-track" role="progressbar" aria-label="Ваш прогресс" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progTrack">
+          <div class="progress-fill" id="progFill"></div>
+        </div>
+        <span class="progress-num" id="progNum">0%</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Разделы платформы">
+      <button class="nav-btn" data-screen="hall" aria-current="page">Зал</button>
+      <button class="nav-btn" data-screen="encyc">Энциклопедия</button>
+      <button class="nav-btn" data-screen="match">Игра</button>
+      <button class="nav-btn" data-screen="quiz">Тест</button>
+      <button class="nav-btn" data-screen="path">Мой путь</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= БЛОК ЭЛИКА ================= -->
+  <div class="elik-wrap" id="elikPanel" aria-live="polite">
+    <div class="elik-ava" id="elikAva" role="img" aria-label="Элик">
+      <!-- Заполняется JS -->
+    </div>
+    <div class="elik-bubble">
+      <strong>Элик:</strong> <span id="elikSay">Привет! Зарегистрируйся, и я покажу тебе путь по Удмуртии!</span>
+    </div>
+  </div>
+
+  <!-- ================= ЗАЛ ================= -->
+  <section class="screen active" id="screen-hall" aria-labelledby="hallTitle">
+    <h1 id="hallTitle">Добро пожаловать на главную страницу</h1>
+    <p class="lead">Здесь Элик знакомит с бытом и культурой двух народов Удмуртии — удмуртов и русских. Читай, играй, проверяй себя и собирай свой путь исследователя.</p>
+
+    <div class="notice" style="margin-top:14px" id="regBanner">
+      <span class="reg-name" id="regName">Гость</span> — <span id="regText">Элик просит зарегистрироваться, чтобы твой путь сохранился.</span>
+      <button class="btn btn-mustard" id="regBtn" style="margin-top:8px">Зарегистрироваться</button>
+    </div>
+
+    <h2 style="margin-top:28px">Афиша ДК «Электрон»</h2>
+    <div class="grid g2">
+      <div class="card" style="border-top:6px solid var(--mustard)">
+        <b>📖 Энциклопедия</b>
+        <p style="color:var(--ink-soft)">Дом, одежда, блюда, традиции и игры двух народов. Маленькими порциями.</p>
+        <button class="btn btn-mustard" data-goto="encyc">Смотреть карточки</button>
+      </div>
+      <div class="card" style="border-top:6px solid var(--terracotta)">
+        <b>🎲 Игра-находилка</b>
+        <p style="color:var(--ink-soft)">Определи, что принадлежит удмуртам, а что — русским.</p>
+        <button class="btn btn-mustard" data-goto="match">Играть</button>
+      </div>
+      <div class="card" style="border-top:6px solid var(--teal)">
+        <b>🎓 Тест</b>
+        <p style="color:var(--ink-soft)">Проверь себя по пройденному материалу. За верные ответы — значки.</p>
+        <button class="btn btn-mustard" data-goto="quiz">Начать тест</button>
+      </div>
+      <div class="card" style="border-top:6px solid var(--ink)">
+        <b>🎒 Мой путь</b>
+        <p style="color:var(--ink-soft)">Паспорт исследователя и все собранные значки.</p>
+        <button class="btn btn-mustard" data-goto="path">Открыть путь</button>
+      </div>
+    </div>
+
+    <h2 style="margin-top:30px">Про кого мы узнаём</h2>
+    <div class="grid g4" id="peopleGrid"></div>
+    <p class="notice" style="margin-top:16px">Жми на карточку народа, чтобы открыть его страницу в энциклопедии.</p>
+  </section>
+
+  <!-- ================= ЭНЦИКЛОПЕДИЯ ================= -->
+  <section class="screen" id="screen-encyc" aria-labelledby="encTitle">
+    <h1 id="encTitle">Энциклопедия</h1>
+    <p class="lead" id="encLead">Читай маленькими порциями. Слова на родном языке пишем с правильными буквами.</p>
+
+    <div class="card" id="encCard">
+      <div class="pager">
+        <button class="btn btn-soft" id="encPrev" aria-label="Предыдущий народ">← Назад</button>
+        <div class="dots" id="encDots" role="tablist" aria-label="Выбор народа"></div>
+        <button class="btn btn-soft" id="encNext" aria-label="Следующий народ">Вперёд →</button>
+      </div>
+      <article id="encBody" style="margin-top:16px"></article>
+      <div class="elik-actions" style="margin-top:12px">
+        <button class="btn btn-soft" data-goto="quiz">Перейти к тесту</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ИГРА ================= -->
+  <section class="screen" id="screen-match" aria-labelledby="matchTitle">
+    <h1 id="matchTitle">Игра-находилка</h1>
+    <p class="lead">Для каждого предмета или слова выбери, какому народу он принадлежит: удмуртам или русским.</p>
+
+    <div class="card">
+      <div id="matchStage"></div>
+      <div class="match-msg" id="matchMsg" role="status"></div>
+      <div class="elik-actions">
+        <button class="btn btn-primary" id="matchAgain" disabled>Играть ещё раз</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ТЕСТ ================= -->
+  <section class="screen" id="screen-quiz" aria-labelledby="quizTitle">
+    <h1 id="quizTitle">Тест</h1>
+    <p class="lead" id="quizLead">Отвечай на вопросы. Элик подскажет, если трудно, обрадуется верному ответу и подбодрит, если ошибёшься.</p>
+    <div class="card">
+      <div class="quiz-progress" id="quizProg" style="font-weight:800;color:var(--teal-dark);margin-bottom:10px"></div>
+      <div id="quizStage"></div>
+    </div>
+  </section>
+
+  <!-- ================= ПУТЬ ================= -->
+  <section class="screen" id="screen-path" aria-labelledby="pathTitle">
+    <h1 id="pathTitle">Мой путь</h1>
+    <p class="lead">Твой паспорт юного исследователя и все собранные значки. Прогресс хранится в твоём браузере.</p>
+
+    <div class="passport" style="margin-top:18px">
+      <div class="p-ava" id="pAva" aria-hidden="true">🧑</div>
+      <div>
+        <div class="p-label">ПАСПОРТ ЮНОГО ИССЛЕДОВАТЕЛЯ</div>
+        <div style="font-size:20px;font-weight:800" id="pName">Гость</div>
+        <div style="color:var(--ink-soft)" id="pSummary">Ты ещё только начинаешь.</div>
+      </div>
+      <div style="margin-left:auto">
+        <button class="btn btn-soft" id="editProfile">Сменить имя</button>
+      </div>
+    </div>
+
+    <h2 style="margin-top:24px">Значки исследователя</h2>
+    <div class="badge-grid" id="badgeGrid"></div>
+
+    <h2 style="margin-top:26px">Как изменился мой путь</h2>
+    <div class="card">
+      <div id="pathLog" style="margin-bottom:12px"></div>
+      <div class="elik-actions">
+        <button class="btn btn-soft" id="showSourcesBtn">Как считаются проценты?</button>
+        <button class="btn btn-soft" id="resetBtn" style="color:var(--bad)">Начать заново</button>
+      </div>
+      <div class="hint-detail" id="sourcesInfo" aria-live="polite"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= МОДАЛ РЕГИСТРАЦИИ ================= -->
+<div class="modal-overlay hidden" id="regModal" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+  <div class="modal">
+    <div class="m-ava" aria-hidden="true"></div>
+    <h2 id="regModalTitle">Регистрация</h2>
+    <p>Элик просит, чтобы ты зарегистрировался. Это нужно, чтобы твой путь сохранился. Понадобится только имя.</p>
+    <form id="regForm">
+      <label for="regNameInput" class="sr-only">Введи своё имя</label>
+      <input type="text" id="regNameInput" placeholder="Введи своё имя" maxlength="30" autocomplete="off">
+      <div class="m-error" id="regError" role="alert"></div>
+      <div class="m-actions">
+        <button type="submit" class="btn btn-primary">Продолжить</button>
+      </div>
+      <p class="m-hint">Никаких паролей и почты — просто имя.</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <h4>ЭЛИК · Быт и культура народов Удмуртии</h4>
+    <p>Интерактивная обучающая платформа. Сделано по материалам экскурсии в ДК «Электрон» и краеведческих текстов о быте и культуре удмуртского и русского народов.</p>
+    <p>Слова и названия: корка, гур, валес, дэрэм, айшет, чыртывесь, сюлык, табани, кокрок, перепеч, матица, причелина, наличники, кушак, лапти. Проценты прогресса считаются только по реальным действиям.</p>
+    <p>Без установки программ, без аккаунтов и паролей. Персональные данные детей не собираются.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
