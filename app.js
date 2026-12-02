@@ -1,141 +1,85 @@
 (function(){
   "use strict";
 
-  /* ============ ДАННЫЕ: 2 НАРОДА ============ */
-  var PEOPLE = [
-    {
-      id:"udmurty", name:"Удмурты", short:"Народ, который дал имя республике.", emblem:"🌾",
-      greetings:"Удмурты говорят по-удмуртски. Дом у них называется «корка», а печь — «гур».",
-      sections:[
-        {ico:"🏠", t:"Дом и убранство", items:[
-          "Традиционный дом удмуртов называется «корка». Внутри всё поделено на четыре части.",
-          "Печь называют «гур». В ней готовят еду, пекут хлеб и пироги, а ещё лечили простуду и делали особый ритуал для гостей.",
-          "Спальное место называлось «валес», а в красном углу стоял стол «жоко» и божница.",
-          "В женской части дома висела люлька — «зыбка» для малыша.",
-          "Вдоль стен стояли скамейки «усус», на которых сидели и спали.",
-          "Потолочная балка — «мумькорос» (матица) — считалась границей пространства. За неё нельзя было ходить без приглашения.",
-          "Дом удмурты воспринимали как живое существо: к нему относились бережно, как к члену семьи."
-        ]},
-        {ico:"🧶", t:"Одежда", items:[
-          "Одежда была повседневной, праздничной и обрядовой. На севере носили трёхцветный костюм, на юге — узорчатую «пестрядь».",
-          "Женский костюм: платье «дэрэм» с оборками, фартук «айшет» и нагрудное украшение «чыртывесь».",
-          "Головные уборы невесты — айшон и покрывало «сюлык». Сюлык менял цвет после рождения ребёнка и до 45 лет.",
-          "Девушки носили ботинки «ката», серьги-«пельгуы» и браслеты-«суйпоскес». Украшения были и оберегами.",
-          "Мужчины носили рубахи в мелкую клетку, тёмные штаны, лапти, валенки или кожаную обувь, а старейшины — широкий пояс «зар».",
-          "Красные и белые цвета в удмуртской одежде любили и считали, что узор на ткани — это «одежда земли»."
-        ]},
-        {ico:"🥧", t:"Блюда", items:[
-          "Хлеб для удмуртов — священная еда. Невестку встречали хлебом с маслом, а мать жениха подавала гостям каравай.",
-          "Табани — лепёшки из кислого теста на опаре. Пекут в печи на сковороде «таба» и смазывают топлёным маслом.",
-          "Зырет — соус-загуститель из молока, муки и сырого яйца. Горячие табани обмакивали в зырет.",
-          "Кокрок — пирожки из пельменного теста с начинками: калина с маком, пшеничная или гороховая каша. Их пекли в печи или духовке.",
-          "Перепеч — блюдо для быта и встречи гостей. Тесто раскатывают, защипывают кружком и кладут начинку: рубленые грибы, капусту, лук и яйца.",
-          "Перепечи пекут и с редькой, и с сырыми яйцами. Есть и старинный способ стряпания из листьев «колыс» с пестиками.",
-          "Пелнянь (пельмени) — «хлебное ухо». Считается, что это слово пришло из удмуртского: «пель» — ухо, «нянь» — хлеб."
-        ]},
-        {ico:"🎉", t:"Традиции и обряды", items:[
-          "За жизнь удмурты проводили три «свадьбы»: новорождённой, молодожёнов и похороны.",
-          "На свадьбе новорождённой гости касались печи, мазали лоб сажей, а на столе были каша, каравай, перепечи и пирожки.",
-          "Проводы в армию — «Армие келян»: призывник обходил родню, пел и плясал, а хозяйки дарили полотенца, которые он носил на плечах как шарф.",
-          "Девушки пришивали ленты на пиджак или картуз, а новобранец забивал ленту с монетой в матицу. Друзья выводили его из дома спиной к выходу.",
-          "Праздник Гербер — «после плуга» («геры» — плуг, «бере» — после). Собирали крупы по домам, старейшины молились о дожде и урожае.",
-          "На Гербере ели общую кашу с жертвенным мясом, устраивали скачки верхом, борьбу, купание в реке и игры «удмуртский хоровод» и «ворота».",
-          "Игры детей: удмуртский хоровод под песню «Вало но шур дурын», игра с платком, «Номер тырон» («считалки») и «Курица и коршун»."
-        ]}
-      ]
-    },
-    {
-      id:"russkie", name:"Русские", short:"Один из самых многочисленных народов Удмуртии.", emblem:"🪆",
-      greetings:"Русские говорят по-русски. Их традиционный дом — изба.",
-      sections:[
-        {ico:"🏠", t:"Дом и убранство", items:[
-          "Изба — бревенчатый дом. Части дома называли как живые: чело, причелина, наличники, очелье.",
-          "Порог в избе — граница миров: через него не здоровались и не передавали ничего, чтобы не навредить.",
-          "Красный угол — самое почитаемое место для икон. Там ставили рушники и рассаживали самых уважаемых гостей.",
-          "В красном углу стоял первый сноп урожая — для благополучия семьи.",
-          "Печной угол — центр семьи. Печь считали живой и относились к ней уважительно.",
-          "Стол — символ изобилия и центр притяжения семьи. По столу нельзя стучать кулаком, садиться на него или пускать животных.",
-          "Во главе стола сидел самый старший член семьи. Говорили: «Хлеб на стол, так и стол — престол».",
-          "При строительстве дома под святым углом клали монету для богатства, овечью шерсть для тепла и ладан для святости.",
-          "Обряд новоселья — «влазины»: накануне в дом запускали петуха или кошку, чтобы проверить, безопасно ли жильё."
-        ]},
-        {ico:"🧶", t:"Одежда", items:[
-          "Рубаха была оберегом: глухой ворот, длинные рукава ниже колена. Чем старше рубаха, тем больше в ней силы.",
-          "Детям до 12 лет шили рубахи из одежды родителей. Одежда часто передавалась по наследству.",
-          "Рубахи делились на повседневные и праздничные — праздничные украшали вышивкой. Женщины носили длинные рубахи под сарафан или юбку.",
-          "Кушак (пояс) — обязательная часть одежды. Потерять пояс считалось позором, ходить без него — быть «распоясанным».",
-          "В пояс вшивали молитвы, он был оберегом-защитником. Выражение «без креста, без пояса» — о человеке, потерявшем опору.",
-          "Лапти — самая древняя обувь. Их плели из лыка молодой липы (деревце не толще 10 см), заготовленного осенью.",
-          "Лапти крепили с помощью портянок (онучей) и верёвок — обор. Плели их без разницы, правая нога или левая.",
-          "Поговорка о лаптях: «В дорогу идти — пять пар сплести». Летом лапти носили 4 дня, зимой — до 10.",
-          "Для прочности лапти укрепляли «подковой». Одежда рассказывала о человеке — «по одёжке встречают»."
-        ]},
-        {ico:"🥧", t:"Блюда", items:[
-          "Хлеб почитали больше всего — жизнь крестьян зависела от урожая.",
-          "Каравай — обрядовое хлебобулочное изделие восточных славян. Его ломали руками, а не резали ножом.",
-          "Каравай никогда не клали на голый стол — только на расшитый рушник с обережными символами.",
-          "Каравай символизировал солнце — поэтому форма у него круглая.",
-          "Каравай использовали в обрядах: выбирали жениха или невесту, благословляли молодожёнов, определяли, кто станет главным в семье — кто отломит больший кусок.",
-          "Каша — одно из самых древних блюд, национальный символ наряду со щами.",
-          "Пословицы о каше: «Кашу маслом не испортишь», «Сам заварил кашу, сам её и расхлёбывай».",
-          "В старорусском языке слово «каша» значило то же, что и «пир». Недруга угощали кашей перед переговорами, а при рождении ребёнка звали родню на кашу.",
-          "Каши были жидкие, рассыпчатые и «размазни», а заправляли их салом, мясом, рыбой, грибами, яйцами, горохом и зеленью.",
-          "Популярно было блюдо «сочни с пшенной кашей» в Кировской области и Вятской губернии. Хлебом с солью встречали самых дорогих гостей."
-        ]},
-        {ico:"🎉", t:"Традиции и обряды", items:[
-          "В красном углу ставили первый сноп урожая для благополучия семьи.",
-          "Перед дальней дорогой гостя обязательно встречали за порогом, чтобы он был в безопасности.",
-          "Нельзя было переговариваться через порог и смотреть по углам — так защищали путника.",
-          "Простуженных младенцев лечили обрядом «перепекание»: клали в остывающую печь.",
-          "После венчания молодая жена знакомилась с печью — обходила её трижды.",
-          "Мужской угол («кут») был местом для ремесленных работ мужчин.",
-          "Игра «Калечина-малечина»: на палец ставят палочку и стараются удержать её как можно дольше. В неё играл даже Юрий Гагарин в довоенную пору.",
-          "В игре «Калечина-малечина» другие игроки вели счёт «часам» до вечера, а при падении палочки роль переходила по жребию.",
-          "Усложнения игры: удержать палочку на локте, колене или мыске ноги.",
-          "Крестьяне определяли время по тени от грабель на ладони во время сенокоса — так рождались народные забавы."
-        ]}
-      ]
-    }
-  ];
+  /* ============ ДАННЫЕ СОБИРАЮТСЯ ИЗ HTML-РАЗМЕТКИ (#appData) ============ */
+  var DTA = document.getElementById("appData");
 
-  /* Упрощённые слова для игры-находилки: 2 народа */
-  var MATCH = [
-    {item:"корка", target:"Удмурты", hint:"Так называется удмуртский дом."},
-    {item:"табани", target:"Удмурты", hint:"Лепёшки из кислого теста, пекут в печи."},
-    {item:"сюлык", target:"Удмурты", hint:"Покрывало невесты, меняет цвет."},
-    {item:"перепеч", target:"Удмурты", hint:"Блюдо для гостей из защипнутого теста."},
-    {item:"крезь", target:"Удмурты", hint:"Старинные гусли удмуртов."},
-    {item:"изба", target:"Русские", hint:"Традиционный бревенчатый дом русских."},
-    {item:"кушак", target:"Русские", hint:"Пояс, который было позорно потерять."},
-    {item:"лапти", target:"Русские", hint:"Самая древняя обувь на Руси, из лыка липы."},
-    {item:"каравай", target:"Русские", hint:"Круглый обрядовый хлеб, символ солнца."},
-    {item:"Калечина-малечина", target:"Русские", hint:"Игра с палочкой на пальце."}
-  ];
+  function buildPeople(){
+    var people = [];
+    var sections = DTA.querySelectorAll(".d-people");
+    sections.forEach(function(pel){
+      var p = {
+        id: pel.getAttribute("data-id"),
+        name: pel.getAttribute("data-name"),
+        short: pel.getAttribute("data-short"),
+        emblem: pel.getAttribute("data-emblem"),
+        greetings: pel.getAttribute("data-greetings"),
+        sections: []
+      };
+      pel.querySelectorAll(".d-sec").forEach(function(sec){
+        var items = [];
+        sec.querySelectorAll(".d-items li").forEach(function(li){ items.push(li.textContent.trim()); });
+        p.sections.push({
+          ico: sec.getAttribute("data-ico"),
+          t: sec.getAttribute("data-t"),
+          img: sec.getAttribute("data-img"),
+          imgAlt: sec.getAttribute("data-imgalt"),
+          items: items
+        });
+      });
+      people.push(p);
+    });
+    return people;
+  }
+  function buildMatch(){
+    var m = [];
+    DTA.querySelectorAll("ul.d-match li").forEach(function(li){
+      m.push({
+        item: li.textContent.trim(),
+        target: li.getAttribute("data-target"),
+        hint: li.getAttribute("data-hint")
+      });
+    });
+    return m;
+  }
+  function buildQuiz(selector){
+    var list = DTA.querySelectorAll(selector + " li");
+    var q = [];
+    list.forEach(function(li){
+      var qText = li.querySelector("b").textContent.trim();
+      var opts = [];
+      li.querySelectorAll("span").forEach(function(sp){ opts.push(sp.textContent.trim()); });
+      q.push({
+        q: qText,
+        opts: opts,
+        a: parseInt(li.getAttribute("data-a"), 10),
+        hint: li.getAttribute("data-hint"),
+        reward: li.getAttribute("data-reward")
+      });
+    });
+    return q;
+  }
+  function buildBadges(){
+    var b = [];
+    DTA.querySelectorAll("ol.d-badges li").forEach(function(li){
+      b.push({
+        id: li.getAttribute("data-id"),
+        ico: li.getAttribute("data-ico"),
+        name: li.textContent.trim()
+      });
+    });
+    return b;
+  }
 
-  var QUIZ = [
-    {q:"Как называется традиционный удмуртский дом?", opts:["Изба","Корка","Матица"], a:1, hint:"Помнишь, у удмуртов своё слово для дома.", reward:"Корка"},
-    {q:"Что такое «табани»?", opts:["Лепёшки из кислого теста","Валенки","Песня"], a:0, hint:"Их пекут в печи на сковороде «таба».", reward:"Табани"},
-    {q:"Как называется удмуртское блюдо для встречи гостей?", opts:["Каравай","Перепеч","Щи"], a:1, hint:"Раскатанное тесто защипывают кружком.", reward:"Перепеч"},
-    {q:"Что означает название праздника «Гербер»?", opts:["После плуга","Весна пришла","Первый хлеб"], a:0, hint:"«Геры» — плуг, «бере» — после.", reward:"Гербер"},
-    {q:"Какой удмуртский обряд называют «третьей свадьбой»?", opts:["Проводы в армию","Похороны","Новоселье"], a:1, hint:"За жизнь проводят три «свадьбы».", reward:"Три свадьбы"},
-    {q:"Что клали под угол русской избы для богатства?", opts:["Монету","Соль","Яблоко"], a:0, hint:"Металл — символ денег.", reward:"Монета"},
-    {q:"Из чего плели лапти?", opts:["Из соломы","Из лыка липы","Из берёсты"], a:1, hint:"Молодые деревья липы заготавливали осенью.", reward:"Лыко"},
-    {q:"Почему каравай пекут круглым?", opts:["Так удобно","Символ солнца","Символ луны"], a:1, hint:"Круг напоминает небесное светило.", reward:"Солнце"},
-    {q:"Как назывался пояс у русских, обязательный в одежде?", opts:["Кушак","Куш","Ленты"], a:0, hint:"Его потеря считалась позором.", reward:"Кушак"},
-    {q:"В какую игру, по преданию, играл Юрий Гагарин?", opts:["Лапта","Калечина-малечина","Салочки"], a:1, hint:"В ней нужно удержать палочку на пальце.", reward:"Калечина-малечина"}
-  ];
+  var PEOPLE = buildPeople();
+  var MATCH = buildMatch();
+  var QUIZ_UDM = buildQuiz("ol.d-quiz[data-set=quizUdm]");
+  var QUIZ_RUS = buildQuiz("ol.d-quiz[data-set=quizRus]");
+  var BADGES = buildBadges();
+  var QUIZ = QUIZ_UDM;
+  var activeQuizName = "Удмурты";
 
   /* ============ СОСТОЯНИЕ ============ */
-  var BADGES = [
-    {id:"visit", ico:"🏛️", name:"Гость зала"},
-    {id:"reg", ico:"📝", name:"Зарегистрирован"},
-    {id:"readUdm",ico:"🌾", name:"Прочитал: удмурты"},
-    {id:"readRus",ico:"🪆", name:"Прочитал: русские"},
-    {id:"match", ico:"🎯", name:"Игрок-находилка"},
-    {id:"quiz", ico:"🎓", name:"Проверено тестом"},
-    {id:"done", ico:"🌟", name:"Мир исследован"}
-  ];
-
   var state = loadState();
   var currentEnc = 0;
   var quizIndex = 0;
@@ -172,43 +116,27 @@
     return state.name ? state.name : "друг";
   }
 
-  /* ============ ЭЛИК: АВАТАР (SVG) ============ */
+  /* ============ ЭЛИК: АВАТАР (SVG-рука) ============ */
   /* Эмоции: wave (машет), happy (радуется), sad (грустит), idle (обычный) */
-  function elikSVG(emotion){
-    var eyes, brows, mouth;
-    if(emotion==="wave"){
-      eyes='<circle cx="40" cy="42" r="4" fill="#2b2b33"/><circle cx="60" cy="42" r="4" fill="#2b2b33"/>';
-      brows='';
-      mouth='<path d="M44 56 Q50 60 56 56" stroke="#c96f4a" stroke-width="3" fill="none" stroke-linecap="round"/>';
-    }else if(emotion==="happy"){
-      eyes='<circle cx="40" cy="42" r="4" fill="#2b2b33"/><circle cx="60" cy="42" r="4" fill="#2b2b33"/>';
-      brows='<path d="M35 35 Q40 31 45 35" stroke="#2b2b33" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M55 35 Q60 31 65 35" stroke="#2b2b33" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-      mouth='<path d="M42 54 Q50 64 58 54 Z" fill="#c96f4a"/>';
-    }else if(emotion==="sad"){
-      eyes='<circle cx="40" cy="43" r="4" fill="#2b2b33"/><circle cx="60" cy="43" r="4" fill="#2b2b33"/>';
-      brows='<path d="M35 37 Q40 33 45 37" stroke="#2b2b33" stroke-width="2.5" fill="none" stroke-linecap="round" transform="rotate(20 40 35)"/><path d="M55 37 Q60 33 65 37" stroke="#2b2b33" stroke-width="2.5" fill="none" stroke-linecap="round" transform="rotate(-20 60 35)"/>';
-      mouth='<path d="M43 60 Q50 53 57 60" stroke="#c96f4a" stroke-width="3" fill="none" stroke-linecap="round"/>';
-    }else{
-      eyes='<circle cx="40" cy="42" r="4" fill="#2b2b33"/><circle cx="60" cy="42" r="4" fill="#2b2b33"/>';
-      brows='';
-      mouth='<path d="M44 56 Q50 60 56 56" stroke="#c96f4a" stroke-width="3" fill="none" stroke-linecap="round"/>';
-    }
-    var arm = emotion==="wave" ? '<g><path d="M70 70 C80 62 84 46 82 28" stroke="#c96f4a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="80" cy="26" r="6" fill="#e8c39b"/></g>'
-                                : '<g><path d="M30 72 C22 72 16 80 18 88" stroke="#c96f4a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M72 72 C80 72 86 80 84 88" stroke="#c96f4a" stroke-width="7" fill="none" stroke-linecap="round"/></g>';
-    return '<svg viewBox="0 0 100 104" xmlns="http://www.w3.org/2000/svg" focusable="false">'+
-      '<circle cx="50" cy="50" r="34" fill="#f0c89b"/>'+
-      '<path d="M22 40 C18 30 26 24 34 28 C36 20 44 16 50 20 C54 14 62 18 62 26 C70 24 76 30 72 40" fill="#6b4a2b"/>'+
-      '<circle cx="50" cy="54" r="20" fill="#e8c39b"/>'+
-      eyes+ brows+
-      '<path d="M16 40 C10 42 8 48 12 52 M17 44 C13 46 12 50 15 53" stroke="#6b4a2b" stroke-width="2" fill="none" stroke-linecap="round"/>'+
-      '<path d="M81 34 C86 36 88 44 84 48" stroke="#c96f4a" stroke-width="5" fill="none" stroke-linecap="round"/>'+
-      mouth+
-      arm+
+  function elikHand(){
+    return '<svg class="hand-wave" viewBox="0 0 40 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+      '<rect x="15" y="14" width="10" height="14" rx="3" fill="#e8c39b"/>'+
+      '<rect x="15" y="4" width="2.6" height="14" rx="1.3" fill="#e8c39b"/>'+
+      '<rect x="18.6" y="2" width="2.6" height="16" rx="1.3" fill="#e8c39b"/>'+
+      '<rect x="22.2" y="4" width="2.6" height="14" rx="1.3" fill="#e8c39b"/>'+
+      '<rect x="24.6" y="6" width="2.4" height="12" rx="1.2" fill="#e8c39b"/>'+
+      '<path d="M14 17 c-2.5 -1 -3.5 1.5 -2.5 3.5 l3 3 z" fill="#e8c39b"/>'+
+      '<path d="M13 27 l4 7 c1 2 4.5 3 6 1 l5 -6 c-1.5 -1 -4 -1.5 -6 -1 z" fill="#c96f4a"/>'+
     '</svg>';
+  }
+  function elikImage(emotion){
+    var src = emotion==="sad" ? "img/elik-sad.png" : "img/elik-happy.png";
+    var hand = emotion==="wave" ? elikHand() : "";
+    return hand + '<img class="elik-img" src="'+src+'" alt="Элик" draggable="false">';
   }
   function setElikEmotion(emotion, sayText){
     var ava=document.getElementById("elikAva");
-    ava.innerHTML = elikSVG(emotion);
+    ava.innerHTML = elikImage(emotion);
     if(sayText) document.getElementById("elikSay").textContent = sayText;
     ava.className = "elik-ava";
     void ava.offsetWidth;
@@ -247,7 +175,8 @@
     });
     if(screen==="hall" && !welcomeShown){ welcomeShown=true; setTimeout(elikIdle, 150); }
     if(screen==="path"){ renderPath(); setElikEmotion("idle", callName()+", вот твой путь!"); }
-    if(screen==="quiz"){ }
+    if(screen==="match"){ setElikEmotion("happy", "А сейчас проверим твою наблюдательность! Определи, что принадлежит удмуртам, а что русским."); }
+    if(screen==="quiz"){ setElikEmotion("happy", "А теперь проверим твои знания! Выбери свой тест и отвечай."); }
     window.scrollTo({top:0,behavior:"smooth"});
   }
   navBtns.forEach(function(b){ b.addEventListener("click", function(){ go(b.getAttribute("data-screen")); }); });
@@ -357,10 +286,16 @@
     document.getElementById("encPrev").disabled=currentEnc===0;
     document.getElementById("encNext").disabled=currentEnc===PEOPLE.length-1;
     var body=document.getElementById("encBody");
+    var pool=document.getElementById("encImgPool");
     var sec="";
-    p.sections.forEach(function(s){
+    p.sections.forEach(function(s,oi){
       var items = s.items.map(function(it){ return '<li><div class="ico">'+s.ico+'</div><div><span>'+it+'</span></div></li>'; }).join("");
-      sec += '<h3 style="margin-top:18px">'+s.t+'</h3><ul class="fact-list">'+items+'</ul>';
+      var imgH="";
+      if(pool){
+        var tpl=pool.content.querySelector('img[data-nation="'+p.id+'"][data-o="'+oi+'"]');
+        if(tpl) imgH=tpl.outerHTML;
+      }
+      sec += '<h3 style="margin-top:18px" data-sec="'+oi+'">'+s.t+'</h3>'+imgH+'<ul class="fact-list">'+items+'</ul>';
     });
     body.innerHTML=
       '<h2 style="display:flex;align-items:center;gap:10px"><span>'+p.emblem+'</span>'+p.name+'</h2>'+
@@ -463,18 +398,37 @@
 
   /* ============ ТЕСТ ============ */
   function renderQuiz(){
+    var st=document.getElementById("quizStage");
     quizIndex=0; quizScore=0;
-    document.getElementById("quizProg").textContent="Вопрос 1 из "+QUIZ.length;
+    document.getElementById("quizProg").textContent="Выбери тест";
+    st.innerHTML='<div class="quiz-q">Какой тест пройдём?</div>'+
+      '<div class="grid g2" style="gap:10px;margin-top:6px">'+
+      '<button class="btn btn-mustard quiz-pick" data-q="udm">🌾 Тест: Удмурты</button>'+
+      '<button class="btn btn-primary quiz-pick" data-q="rus">🪆 Тест: Русские</button>'+
+      '</div>'+
+      '<p style="color:var(--ink-soft);margin-top:10px">В каждом тесте 10 вопросов. Можешь пройти оба!</p>';
+    document.querySelectorAll(".quiz-pick").forEach(function(b){
+      b.addEventListener("click", function(){
+        QUIZ = b.getAttribute("data-q")==="udm" ? QUIZ_UDM : QUIZ_RUS;
+        activeQuizName = b.getAttribute("data-q")==="udm" ? "Удмурты" : "Русские";
+        startActiveQuiz();
+      });
+    });
+  }
+  function startActiveQuiz(){
+    quizIndex=0; quizScore=0;
+    document.getElementById("quizProg").textContent="Тест: "+activeQuizName+" — вопрос 1 из "+QUIZ.length;
     drawQuizQuestion();
   }
   function drawQuizQuestion(){
     var st=document.getElementById("quizStage"), q=QUIZ[quizIndex];
-    document.getElementById("quizProg").textContent="Вопрос "+(quizIndex+1)+" из "+QUIZ.length;
+    document.getElementById("quizProg").textContent="Тест: "+activeQuizName+" — вопрос "+(quizIndex+1)+" из "+QUIZ.length;
     var html='<div class="quiz-q">'+q.q+'</div>';
     q.opts.forEach(function(o,i){
       html+='<button class="option" data-i="'+i+'">'+o+'</button>';
     });
     html+='<button class="btn btn-soft hint-btn" id="quizHintBtn">🔍 Подсказка Элика</button>';
+    html+='<button class="btn btn-soft hint-btn" id="quizPickBtn">← К выбору теста</button>';
     st.innerHTML=html;
     document.querySelectorAll("#quizStage .option").forEach(function(b){
       b.addEventListener("click",function(){ answerQuiz(b,q); });
@@ -482,6 +436,7 @@
     document.getElementById("quizHintBtn").addEventListener("click", function(){
       setElikEmotion("idle", "Элик: «"+q.hint+"»");
     });
+    document.getElementById("quizPickBtn").addEventListener("click", renderQuiz);
   }
   function answerQuiz(btn,q){
     var i=parseInt(btn.getAttribute("data-i"),10);
@@ -528,15 +483,17 @@
     st.appendChild(b);
   }
   function finishQuiz(){
-    var total=state.quizTotal||0, done=state.quizDone||0;
+    var done=quizScore, total=QUIZ.length;
     var pct=total>0?Math.round(done/total*100):0;
     save();
     var st=document.getElementById("quizStage");
-    st.innerHTML='<div class="quiz-q">Тест завершён!</div><p style="font-weight:700;color:var(--good)">Ты ответил верно на '+done+' из '+total+'. Это '+pct+'%.</p><button class="btn btn-primary" id="quizRestart">Пройти ещё раз</button>';
-    document.getElementById("quizRestart").addEventListener("click",renderQuiz);
+    st.innerHTML='<div class="quiz-q">Тест «'+activeQuizName+'» завершён!</div><p style="font-weight:700;color:var(--good)">Ты ответил верно на '+done+' из '+total+'. Это '+pct+'%.</p>'+
+      '<div class="grid g2" style="gap:10px;margin-top:6px"><button class="btn btn-primary" id="quizRestart">Пройти ещё раз</button><button class="btn btn-soft" id="quizToPick">К выбору теста</button></div>';
+    document.getElementById("quizRestart").addEventListener("click", startActiveQuiz);
+    document.getElementById("quizToPick").addEventListener("click", renderQuiz);
     document.getElementById("quizProg").textContent="Готово!";
-    if(total>0 && done>=total){ unlock("done"); setElikEmotion("happy","Ты прошёл весь тест без ошибок, "+callName()+"! Ты настоящий исследователь!"); }
-    else setElikEmotion("happy","Тест пройден! "+pct+"% — хороший результат, можно повторить!");
+    if(done>=total){ unlock("done"); setElikEmotion("happy","Ты прошёл тест «"+activeQuizName+"» без ошибок, "+callName()+"! Ты настоящий исследователь!"); }
+    else setElikEmotion("happy","Тест «"+activeQuizName+"» пройден! "+pct+"% — хороший результат, можно повторить!");
   }
 
   /* ============ МОЙ ПУТЬ ============ */
@@ -577,7 +534,8 @@
     if(confirm("Точно начать заново? Прогресс и имя сотрутся.")){
       try{ localStorage.removeItem("udm_elik_state_v2"); }catch(e){}
       state=freshState(); save(); renderMatch(); renderQuiz();
-      if(navShown) elikSay("Как скажешь. Начнём заново!", "idle");
+      go("hall");
+      setElikEmotion("happy", "Начинаем заново! Ты в зале — с чего начнём на этот раз?");
     }
   });
 
